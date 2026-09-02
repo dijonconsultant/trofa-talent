@@ -105,6 +105,17 @@ body {
   }
 }
 
+@keyframes welcomeRing {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.8;
+  }
+}
+
 /* Animation Utilities */
 .animate-fade-in-up {
   animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -124,6 +135,39 @@ body {
 
 .animate-live-beacon {
   animation: liveBeacon 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Shared page motion */
+html.js-scroll-reveal main > section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-scroll-reveal main > section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+main a,
+main button {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+main a:hover,
+main button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Delays */
@@ -156,4 +200,46 @@ body {
 .input-focus-glow:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.2);
+}
+
+/* Welcome page value cards */
+main > section:nth-of-type(3):has(article.rounded-xl) {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(23, 24, 26, 0.72), rgba(11, 11, 12, 0.96));
+}
+
+main > section:nth-of-type(3):has(article.rounded-xl)::after {
+  position: absolute;
+  top: 12%;
+  right: -8rem;
+  width: 20rem;
+  height: 20rem;
+  border: 1px solid rgba(214, 40, 40, 0.18);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+  animation: welcomeRing 7s ease-in-out infinite;
+}
+
+main > section:nth-of-type(3):has(article.rounded-xl) article.rounded-xl {
+  position: relative;
+  z-index: 1;
+  border-top: 2px solid rgba(214, 40, 40, 0.7);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+main > section:nth-of-type(3):has(article.rounded-xl) article.rounded-xl:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+main > section:nth-of-type(3):has(article.rounded-xl) article.rounded-xl:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+main > section:nth-of-type(3):has(article.rounded-xl) article.rounded-xl:hover {
+  transform: translateY(-6px);
+  border-color: rgba(214, 40, 40, 0.85);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 24px rgba(214, 40, 40, 0.12);
 }
